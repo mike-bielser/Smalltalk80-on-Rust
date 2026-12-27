@@ -1,0 +1,23 @@
+[package]
+name = "st80"
+description = "Command-line runner for the st80-vm Smalltalk-80 virtual machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["window", "time-zone"]
+# The display window. Without it the runner is headless.
+window = ["dep:st80-host"]
+# Reads the host's time zone so the image's clock shows local time
+# (primitive 162). Without it the image uses its own time zone constants
+# unless --utc-offset is given. Without both features the runner has no
+# dependencies besides the VM.
+time-zone = ["dep:jiff"]
+
+[dependencies]
+st80-vm = { path = "../st80-vm" }
+# The window and input (winit and softbuffer).
+st80-host = { path = "../st80-host", optional = true }
+# Only the system time zone database (/usr/share/zoneinfo on macOS and Linux).
+jiff = { version = "1.1.1", default-features = false, features = ["std", "tz-system", "tzdb-zoneinfo"], optional = true }

@@ -1,0 +1,9 @@
+target/
+__pycache__/
+*.image
+images/
+# Xerox tape files and saved images (Xerox copyright, never commit)
+*.im
+*.sources
+*.changes
+VirtualImage

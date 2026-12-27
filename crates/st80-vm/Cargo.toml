@@ -1,0 +1,16 @@
+[package]
+name = "st80-vm"
+description = "A minimal Smalltalk-80 virtual machine following the Blue Book"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Performance counters (see src/stats.rs and examples/bench.rs).
+stats = []
+
+[dependencies]
+
+[[example]]
+name = "bench"
+required-features = ["stats"]

@@ -1,0 +1,34 @@
+[package]
+name = "st80-host"
+description = "Display window and input for the st80-vm Smalltalk-80 virtual machine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+st80-vm = { path = "../st80-vm" }
+# Windows and their events. Only the X11 backend on Linux, as with minifb
+# before; macOS and Windows use their native APIs.
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06", "x11"] }
+# Shows a 32-bit pixel buffer in a winit window (Core Graphics on macOS).
+# On Linux, X11 only, with libxcb loaded at run time so building needs no
+# system libraries.
+softbuffer = { version = "0.4.8", default-features = false, features = ["x11", "x11-dlopen"] }
+# Plain-text clipboard (NSPasteboard on macOS, X11 selections on Linux).
+# Without default features: text only, no image support.
+arboard = { version = "3.7.0", default-features = false }
+
+# The Mac menu bar (W6): Smalltalk's screen menu as native menus.
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = { version = "0.22.3", default-features = false }
+# Native open and save panels (NSOpenPanel, NSSavePanel).
+rfd = { version = "0.18.0", default-features = false }
+# AppKit itself, for the alerts (NSAlert sheets with the st80 icon, one
+# with a text field, which rfd cannot do), the application icon, and the
+# application delegate for files opened from Finder, and the Settings window.
+# Already in the build through muda and rfd.
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSGeometry", "NSData", "NSArray", "NSEnumerator", "NSURL", "NSDictionary"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSAlert", "NSApplication", "NSButton", "NSControl", "NSImage", "NSResponder", "NSTextField", "NSView", "NSWindow", "NSGraphics", "NSText", "NSParagraphStyle", "NSPopUpButton", "NSMenu", "NSMenuItem", "NSScreen", "NSCell", "block2"] }
+block2 = "0.6.2"
+

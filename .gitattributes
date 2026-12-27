@@ -1,0 +1,4 @@
+# GitHub's language statistics (Linguist): .st files are Smalltalk, not
+# StringTemplate; the bitmap fonts are generated data, not counted.
+*.st linguist-language=Smalltalk
+smalltalk/HostBitmap*.st linguist-generated
